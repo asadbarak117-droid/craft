@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details | Afghan Heritage</title>
+
+    <style>
+      :root {
+        --red: #972828;
+        --red-light: #e45742;
+        --orange: #eb7f31;
+        --amber: #fcad38;
+        --cream: #fff4e8;
+        --cream-dark: #f4e0cd;
+        --text: #392421;
+        --muted: #80665d;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--cream);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        width: 100%;
+        min-height: 105px;
+        padding: 20px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        background: linear-gradient(135deg, #751d24, #972828, #6e1b22);
+        border-bottom: 4px solid var(--amber);
+        box-shadow: 0 6px 20px rgba(57, 36, 33, 0.18);
+        position: relative;
+        z-index: 100;
+      }
+
+      .site-header::before {
+        content: "❖  ✦  ❖  ✦  ❖  ✦  ❖  ✦  ❖";
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--amber);
+        font-size: 10px;
+        letter-spacing: 8px;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--cream);
+        flex-shrink: 0;
+      }
+
+      .logo-symbol {
+        color: var(--amber);
+        font-size: 27px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.2;
+        letter-spacing: 2px;
+      }
+
+      .logo-text strong {
+        font-size: 23px;
+        color: var(--cream);
+      }
+
+      .logo-text small {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        color: var(--amber);
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        color: var(--cream);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 11px 16px;
+        border: 1px solid transparent;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .main-nav a:hover,
+      .main-nav a.active {
+        background: var(--amber);
+        color: #681b20;
+        border-color: var(--amber);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+      }
+
+      .header-controls select {
+        background: var(--cream);
+        color: #751d24;
+        border: 2px solid var(--amber);
+        border-radius: 30px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* MAIN */
+
+      main {
+        padding: 65px 8%;
+      }
+
+      /* PRODUCT DETAILS */
+
+      .product {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 50px;
+        align-items: center;
+        background: #f9ebdd;
+        padding: 35px;
+        border: 2px solid var(--cream-dark);
+        border-radius: 35px;
+        box-shadow: 0 8px 25px rgba(57, 36, 33, 0.08);
+      }
+
+      .image-container {
+        min-width: 0;
+      }
+
+      .main-image {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border: 5px solid var(--amber);
+        border-radius: 150px 150px 25px 25px;
+        box-shadow: 0 8px 22px rgba(57, 36, 33, 0.15);
+        display: block;
+      }
+
+      .thumbnails {
+        display: flex;
+        gap: 13px;
+        margin-top: 18px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .thumbnails img {
+        width: 95px;
+        height: 85px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 3px solid var(--cream-dark);
+        border-radius: 25px;
+        transition: 0.3s;
+      }
+
+      .thumbnails img:hover,
+      .thumbnails img.active {
+        border-color: var(--orange);
+        transform: translateY(-4px);
+      }
+
+      /* PRODUCT INFORMATION */
+
+      .details {
+        padding: 15px 5px;
+      }
+
+      .details .ornament {
+        color: var(--orange);
+        font-size: 22px;
+        letter-spacing: 8px;
+        margin-bottom: 10px;
+      }
+
+      .details h1 {
+        color: var(--red);
+        font-size: clamp(30px, 4vw, 43px);
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+
+      .details p {
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .price {
+        font-size: 32px;
+        color: var(--red-light);
+        font-weight: bold;
+        margin: 20px 0;
+      }
+
+      .info {
+        background: var(--cream);
+        border: 1px solid var(--cream-dark);
+        border-left: 4px solid var(--amber);
+        border-radius: 18px;
+        padding: 20px 24px;
+        line-height: 2.1;
+        margin: 22px 0;
+      }
+
+      .info strong {
+        color: var(--red);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 28px;
+        background: var(--red);
+        color: var(--cream);
+        border: 2px solid var(--red);
+        border-radius: 35px;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: var(--amber);
+        color: #681b20;
+        border-color: var(--amber);
+        transform: translateY(-3px);
+      }
+
+      /* SECTION HEADINGS */
+
+      section {
+        margin-top: 85px;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .section-heading .ornament {
+        color: var(--orange);
+        font-size: 24px;
+        letter-spacing: 10px;
+        margin-bottom: 8px;
+      }
+
+      .section-heading h2 {
+        color: var(--red);
+        font-size: clamp(27px, 4vw, 36px);
+        margin-bottom: 12px;
+      }
+
+      .ornamental-line {
+        width: 130px;
+        height: 3px;
+        margin: 18px auto 0;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--amber),
+          transparent
+        );
+      }
+
+      /* WEAVING STORY */
+
+      .story {
+        line-height: 2;
+        text-align: center;
+        max-width: 900px;
+        margin: auto;
+        color: var(--muted);
+        font-size: 17px;
+        background: #f9ebdd;
+        padding: 35px;
+        border: 2px solid var(--cream-dark);
+        border-radius: 70px 70px 25px 25px;
+      }
+
+      /* SILK AND WOOL COMPARISON */
+
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .compare article {
+        background: var(--white);
+        padding: 32px;
+        border: 2px solid var(--cream-dark);
+        border-radius: 35px;
+        line-height: 1.9;
+        box-shadow: 0 7px 20px rgba(57, 36, 33, 0.07);
+        transition: 0.3s;
+      }
+
+      .compare article:hover {
+        transform: translateY(-6px);
+        border-color: var(--amber);
+      }
+
+      .compare .ornament {
+        color: var(--orange);
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+
+      .compare h3 {
+        color: var(--red);
+        font-size: 25px;
+        margin-bottom: 14px;
+      }
+
+      .compare p {
+        color: var(--muted);
+        margin-bottom: 13px;
+      }
+
+      .compare strong {
+        color: var(--red);
+      }
+
+      /* WEAVING PROCESS */
+
+      .process-list {
+        max-width: 850px;
+        margin: auto;
+        display: grid;
+        gap: 15px;
+      }
+
+      .process-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #f9ebdd;
+        border: 1px solid var(--cream-dark);
+        border-radius: 45px;
+        padding: 17px 25px;
+      }
+
+      .process-number {
+        min-width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--red);
+        color: var(--amber);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        font-weight: bold;
+      }
+
+      .process-item p {
+        color: var(--muted);
+      }
+
+      .process-item strong {
+        color: var(--red);
+      }
+
+      /* FOOTER */
+
+      footer {
+        margin-top: 80px;
+        background: #4c171c;
+        color: var(--cream);
+        padding: 45px 8% 20px;
+        border-top: 4px solid var(--amber);
+        text-align: center;
+      }
+
+      .footer-logo {
+        color: var(--amber);
+        font-size: 25px;
+        margin-bottom: 12px;
+        letter-spacing: 3px;
+      }
+
+      footer p {
+        color: #e8c9b4;
+        margin-bottom: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+
+      .footer-links a {
+        color: var(--cream);
+        transition: 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--amber);
+      }
+
+      .copyright {
+        border-top: 1px solid rgba(252, 173, 56, 0.3);
+        padding-top: 18px;
+        margin-top: 25px;
+        font-size: 13px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1000px) {
+        .site-header {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 25px 4%;
+        }
+
+        .main-nav {
+          order: 3;
+          width: 100%;
+        }
+
+        .product {
+          gap: 30px;
+          padding: 25px;
+        }
+      }
+
+      @media (max-width: 750px) {
+        .product,
+        .compare {
+          grid-template-columns: 1fr;
+        }
+
+        main {
+          padding: 45px 6%;
+        }
+
+        .main-image {
+          height: 350px;
+        }
+
+        .details h1 {
+          font-size: 32px;
+        }
+
+        .story {
+          padding: 28px 22px;
+          border-radius: 45px 45px 20px 20px;
+        }
+
+        .site-header {
+          gap: 15px;
+        }
+
+        .main-nav {
+          gap: 5px;
+        }
+
+        .main-nav a {
+          padding: 9px 11px;
+          font-size: 12px;
+        }
+
+        .header-controls select {
+          padding: 8px 10px;
+        }
+
+        .process-item {
+          border-radius: 25px;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-text strong {
+          font-size: 19px;
+        }
+
+        .main-nav a {
+          font-size: 11px;
+          padding: 8px 9px;
+        }
+
+        .main-image {
+          height: 290px;
+        }
+
+        .thumbnails img {
+          width: 75px;
+          height: 70px;
+        }
+
+        .product {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <span class="logo-symbol">✦</span>
+
+        <span class="logo-text">
+          <strong>AFGHAN</strong>
+          <small>HERITAGE & CRAFT</small>
+        </span>
+
+        <span class="logo-symbol">✦</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html">Carpets</a>
+        <a href="product-details.html" class="active">Our Craft</a>
+        <a href="order.html">Custom Order</a>
+      </nav>
+
+      <div class="header-controls">
+        <select aria-label="Select language" id="languageSelect">
+          <option value="en">EN</option>
+          <option value="fa">فارسی</option>
+        </select>
+
+        <select aria-label="Select currency" id="currencySelect">
+          <option value="USD">USD $</option>
+          <option value="AFN">AFN ؋</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- MAIN PRODUCT -->
+
+    <main>
+      <div class="product">
+        <!-- PRODUCT GALLERY -->
+
+        <div class="image-container">
+          <img
+            id="mainImage"
+            class="main-image"
+            src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1000&q=85"
+            alt="Herat Heritage carpet"
+          />
+
+          <div class="thumbnails">
+            <img
+              class="active"
+              src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1000&q=85"
+              alt="Carpet view one"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+              alt="Carpet view two"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+              alt="Carpet view three"
+            />
+          </div>
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+
+        <div class="details">
+          <div class="ornament">❖ ✦ ❖</div>
+
+          <h1>Herat Heritage Carpet</h1>
+
+          <p>
+            A traditional-inspired Afghan carpet design featuring rich colors
+            and decorative patterns.
+          </p>
+
+          <div class="price">$450</div>
+
+          <div class="info">
+            <strong>Material:</strong> Natural wool<br />
+            <strong>Origin:</strong> Afghanistan<br />
+            <strong>Design:</strong> Traditional pattern<br />
+            <strong>Suggested size:</strong> 2 × 3 meters<br />
+            <strong>Production:</strong> Handmade
+          </div>
+
+          <p>
+            Each carpet is a unique craft piece. Actual colors, patterns and
+            dimensions may vary depending on the individual handmade item.
+          </p>
+
+          <a class="btn" href="order.html">Order This Carpet</a>
+        </div>
+      </div>
+
+      <!-- WEAVING STORY -->
+
+      <section>
+        <div class="section-heading">
+          <div class="ornament">❖ ✦ ❖</div>
+          <h2>The Story Behind the Weaving</h2>
+          <div class="ornamental-line"></div>
+        </div>
+
+        <p class="story">
+          Afghan carpet weaving is a craft shaped by generations of knowledge.
+          The process involves preparing fibers, selecting colors, planning
+          patterns and carefully tying knots by hand. Traditional designs often
+          reflect local culture, nature and the artistic identity of the region.
+          Every handmade carpet carries the time, skill and creativity of its
+          maker.
+        </p>
+      </section>
+
+      <!-- SILK VS WOOL -->
+
+      <section>
+        <div class="section-heading">
+          <div class="ornament">❖ ✦ ❖</div>
+          <h2>Silk vs. Wool Carpets</h2>
+          <div class="ornamental-line"></div>
+        </div>
+
+        <div class="compare">
+          <article>
+            <div class="ornament">✦</div>
+
+            <h3>Silk Carpets</h3>
+
+            <p>
+              Silk fibers are fine and smooth, giving carpets a delicate texture
+              and a natural sheen. Silk carpets can show intricate details and
+              are often selected for decorative spaces.
+            </p>
+
+            <p>
+              <strong>Characteristics:</strong> Fine texture, elegant
+              appearance, detailed patterns.
+            </p>
+          </article>
+
+          <article>
+            <div class="ornament">✦</div>
+
+            <h3>Wool Carpets</h3>
+
+            <p>
+              Wool is a natural fiber valued for its warmth, resilience and
+              comfortable feel. Wool carpets are often suitable for everyday
+              living spaces.
+            </p>
+
+            <p>
+              <strong>Characteristics:</strong> Soft feel, durable fibers,
+              natural warmth.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- WEAVING PROCESS -->
+
+      <section>
+        <div class="section-heading">
+          <div class="ornament">❖ ✦ ❖</div>
+          <h2>How Handmade Carpets Are Created</h2>
+          <div class="ornamental-line"></div>
+        </div>
+
+        <div class="process-list">
+          <div class="process-item">
+            <div class="process-number">1</div>
+            <p>
+              <strong>Material preparation:</strong>
+              Fibers are selected and prepared.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">2</div>
+            <p>
+              <strong>Design planning:</strong>
+              Patterns and colors are chosen.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">3</div>
+            <p>
+              <strong>Hand weaving:</strong>
+              Artisans create the carpet knot by knot.
+            </p>
+          </div>
+
+          <div class="process-item">
+            <div class="process-number">4</div>
+            <p>
+              <strong>Finishing:</strong>
+              The carpet is trimmed, cleaned and inspected.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <div class="footer-logo">✦ AFGHAN HERITAGE ✦</div>
+
+      <p>Preserving tradition, one knot at a time.</p>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html">Carpets</a>
+        <a href="product-details.html">Our Craft</a>
+        <a href="order.html">Custom Order</a>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> Afghan Heritage. All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      // Product image gallery
+
+      const mainImage = document.getElementById("mainImage");
+      const thumbnails = document.querySelectorAll(".thumbnails img");
+
+      thumbnails.forEach((img) => {
+        img.addEventListener("click", () => {
+          mainImage.src = img.src;
+          mainImage.alt = img.alt;
+
+          thumbnails.forEach((item) => {
+            item.classList.remove("active");
+          });
+
+          img.classList.add("active");
+        });
+      });
+
+      // Current year
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Language direction selector
+
+      const languageSelect = document.getElementById("languageSelect");
+
+      languageSelect.addEventListener("change", function () {
+        if (this.value === "fa") {
+          document.documentElement.lang = "fa";
+          document.documentElement.dir = "rtl";
+          alert("Persian direction selected. Translation needs to be added.");
+        } else {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      });
+    </script>
+  </body>
+</html>

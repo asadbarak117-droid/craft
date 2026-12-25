@@ -3,9 +3,893 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Carpet Collection | Afghan Heritage</title>
+
+    <style>
+      :root {
+        --red: #972828;
+        --red-light: #e45742;
+        --orange: #eb7f31;
+        --amber: #fcad38;
+        --cream: #fff4e8;
+        --cream-dark: #f4e0cd;
+        --text: #392421;
+        --muted: #80665d;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, serif;
+        background: var(--cream);
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        width: 100%;
+        min-height: 105px;
+        padding: 20px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        background: linear-gradient(135deg, #751d24, #972828, #6e1b22);
+        border-bottom: 4px solid var(--amber);
+        box-shadow: 0 6px 20px rgba(57, 36, 33, 0.18);
+        position: relative;
+        z-index: 100;
+      }
+
+      .site-header::before {
+        content: "❖  ✦  ❖  ✦  ❖  ✦  ❖  ✦  ❖";
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--amber);
+        font-size: 10px;
+        letter-spacing: 8px;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--cream);
+        flex-shrink: 0;
+      }
+
+      .logo-symbol {
+        color: var(--amber);
+        font-size: 27px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.2;
+        letter-spacing: 2px;
+      }
+
+      .logo-text strong {
+        font-size: 23px;
+        color: var(--cream);
+      }
+
+      .logo-text small {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        color: var(--amber);
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        color: var(--cream);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 11px 16px;
+        border: 1px solid transparent;
+        border-radius: 30px;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+
+      .main-nav a:hover,
+      .main-nav a.active {
+        background: var(--amber);
+        color: #681b20;
+        border-color: var(--amber);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+      }
+
+      .header-controls select {
+        background: var(--cream);
+        color: #751d24;
+        border: 2px solid var(--amber);
+        border-radius: 30px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* HERO */
+
+      .hero {
+        padding: 75px 7% 85px;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(252, 173, 56, 0.16),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(151, 40, 40, 0.1),
+            transparent 25%
+          ),
+          var(--cream-dark);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "❖";
+        position: absolute;
+        color: var(--red);
+        opacity: 0.16;
+        font-size: 130px;
+      }
+
+      .hero::before {
+        left: 7%;
+        top: 5px;
+      }
+
+      .hero::after {
+        right: 7%;
+        bottom: 5px;
+      }
+
+      .hero-decoration {
+        color: var(--orange);
+        font-size: 20px;
+        letter-spacing: 8px;
+        margin-bottom: 15px;
+      }
+
+      .hero h1 {
+        color: var(--red);
+        font-size: clamp(34px, 5vw, 52px);
+        margin-bottom: 17px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 650px;
+        margin: auto;
+      }
+
+      .hero-line {
+        width: 100px;
+        height: 4px;
+        background: var(--amber);
+        border-radius: 10px;
+        margin: 25px auto 0;
+      }
+
+      /* MAIN */
+
+      main {
+        max-width: 1450px;
+        margin: auto;
+        padding: 60px 7%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .section-heading h2 {
+        color: var(--red);
+        font-size: 30px;
+        margin-bottom: 12px;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .ornament {
+        color: var(--orange);
+        font-size: 18px;
+        letter-spacing: 7px;
+        margin-bottom: 12px;
+      }
+
+      /* SEARCH AND FILTERS */
+
+      .tools-wrapper {
+        background: #fffaf4;
+        border: 1px solid #e8c9ad;
+        border-radius: 28px;
+        padding: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 25px rgba(151, 40, 40, 0.07);
+      }
+
+      .tools {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+
+      .tools input,
+      .tools select {
+        min-width: 180px;
+        padding: 14px 20px;
+        border: 1px solid #dfbda6;
+        border-radius: 30px;
+        background: white;
+        color: var(--text);
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition:
+          border 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .tools input {
+        min-width: 260px;
+      }
+
+      .tools input:focus,
+      .tools select:focus {
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(151, 40, 40, 0.1);
+      }
+
+      /* PRODUCT GRID */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 28px;
+      }
+
+      .card {
+        background: #fffdf9;
+        border: 1px solid #ecd8c5;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(151, 40, 40, 0.08);
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(151, 40, 40, 0.16);
+      }
+
+      .image-frame {
+        padding: 12px 12px 0;
+        position: relative;
+      }
+
+      .image-frame::after {
+        content: "✦";
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        background: var(--amber);
+        color: var(--red);
+        border-radius: 50%;
+        font-size: 17px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .card img {
+        width: 100%;
+        height: 235px;
+        object-fit: cover;
+        display: block;
+        border-radius: 18px;
+      }
+
+      .content {
+        padding: 21px;
+      }
+
+      .category-label {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 30px;
+        background: #f8e6d5;
+        color: var(--red);
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+
+      .content h3 {
+        color: var(--red);
+        font-size: 21px;
+        margin-bottom: 10px;
+      }
+
+      .content p {
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+      }
+
+      .price {
+        display: block;
+        color: var(--red-light);
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 13px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 21px;
+        background: var(--red);
+        color: white;
+        border: 2px solid var(--red);
+        border-radius: 30px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      .btn:hover {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: #681b20;
+        transform: translateY(-2px);
+      }
+
+      /* EMPTY MESSAGE */
+
+      #emptyMessage {
+        display: none;
+        text-align: center;
+        padding: 45px 20px;
+        margin-top: 20px;
+        background: #fffaf4;
+        border: 1px dashed #d8ad8f;
+        border-radius: 25px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      /* HERITAGE SECTION */
+
+      .heritage-note {
+        margin-top: 70px;
+        padding: 45px 7%;
+        text-align: center;
+        background: linear-gradient(135deg, #751d24, #972828);
+        color: var(--cream);
+        border: 3px solid var(--amber);
+        border-radius: 45px 45px 25px 25px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .heritage-note::before {
+        content: "❖  ✦  ❖  ✦  ❖";
+        display: block;
+        color: var(--amber);
+        letter-spacing: 9px;
+        font-size: 17px;
+        margin-bottom: 18px;
+      }
+
+      .heritage-note h2 {
+        font-size: 29px;
+        margin-bottom: 15px;
+      }
+
+      .heritage-note p {
+        max-width: 750px;
+        margin: auto;
+        line-height: 1.9;
+        color: #f8e6d5;
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #4c171c;
+        color: var(--cream);
+        text-align: center;
+        padding: 38px 20px;
+        border-top: 4px solid var(--amber);
+      }
+
+      footer h2 {
+        color: var(--amber);
+        font-size: 24px;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+      }
+
+      footer .footer-ornament {
+        color: var(--amber);
+        letter-spacing: 8px;
+        margin-bottom: 15px;
+      }
+
+      footer p {
+        color: #e9cfc0;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1000px) {
+        .site-header {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 25px 4%;
+        }
+
+        .main-nav {
+          order: 3;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .site-header {
+          gap: 15px;
+        }
+
+        .main-nav {
+          gap: 5px;
+        }
+
+        .main-nav a {
+          padding: 9px 11px;
+          font-size: 12px;
+        }
+
+        .header-controls select {
+          padding: 8px 10px;
+        }
+
+        main {
+          padding: 40px 5%;
+        }
+
+        .hero {
+          padding: 55px 6%;
+        }
+
+        .tools input,
+        .tools select {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .heritage-note {
+          padding: 35px 7%;
+          border-radius: 35px 35px 20px 20px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-text strong {
+          font-size: 19px;
+        }
+
+        .main-nav a {
+          font-size: 11px;
+          padding: 8px 9px;
+        }
+
+        .content h3 {
+          font-size: 19px;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <h1>POPI</h1>
+    <!-- HEADER -->
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <span class="logo-symbol">✦</span>
+        <span class="logo-text">
+          <strong>AFGHAN</strong>
+          <small>HERITAGE & CRAFT</small>
+        </span>
+        <span class="logo-symbol">✦</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html" class="active">Carpets</a>
+        <a href="product-details.html">Our Craft</a>
+        <a href="order.html">Custom Order</a>
+      </nav>
+
+      <div class="header-controls">
+        <select aria-label="Select language" id="languageSelect">
+          <option value="en">EN</option>
+          <option value="fa">فارسی</option>
+        </select>
+
+        <select aria-label="Select currency" id="headerCurrency">
+          <option value="USD">USD $</option>
+          <option value="AFN">AFN ؋</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="hero-decoration">❖ ✦ ❖ ✦ ❖</div>
+      <h1>Our Handmade Carpets</h1>
+      <p>
+        Discover the beauty of Afghan craftsmanship. Find a timeless piece of
+        heritage, tradition, and artistry for your home.
+      </p>
+      <div class="hero-line"></div>
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <main>
+      <div class="section-heading">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Explore Our Carpet Collection</h2>
+        <p>Every carpet carries a story woven by skilled hands.</p>
+      </div>
+
+      <div class="tools-wrapper">
+        <div class="tools">
+          <input
+            type="search"
+            id="search"
+            placeholder="Search carpets..."
+            aria-label="Search products"
+          />
+
+          <select id="category" aria-label="Filter category">
+            <option value="all">All Categories</option>
+            <option value="traditional">Traditional</option>
+            <option value="modern">Modern</option>
+            <option value="luxury">Luxury</option>
+          </select>
+
+          <select id="currency" aria-label="Currency">
+            <option value="USD">USD ($)</option>
+            <option value="AFN">AFN (؋)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <article
+          class="card"
+          data-name="Herat Heritage"
+          data-category="traditional"
+        >
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+              alt="Herat Heritage carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Traditional</span>
+            <h3>Herat Heritage</h3>
+            <p>Traditional · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="450">$450</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article class="card" data-name="Royal Silk" data-category="luxury">
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+              alt="Royal Silk carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Luxury</span>
+            <h3>Royal Silk</h3>
+            <p>Luxury · Silk · 2 × 3 m</p>
+            <span class="price" data-usd="1200">$1,200</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-name="Bukhara Classic"
+          data-category="traditional"
+        >
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+              alt="Bukhara Classic carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Traditional</span>
+            <h3>Bukhara Classic</h3>
+            <p>Traditional · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="520">$520</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article class="card" data-name="Modern Sand" data-category="modern">
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+              alt="Modern Sand carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Modern</span>
+            <h3>Modern Sand</h3>
+            <p>Modern · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="390">$390</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article class="card" data-name="Golden Garden" data-category="luxury">
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80"
+              alt="Golden Garden carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Luxury</span>
+            <h3>Golden Garden</h3>
+            <p>Luxury · Silk · 2 × 3 m</p>
+            <span class="price" data-usd="1450">$1,450</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-name="Kabul Pattern"
+          data-category="traditional"
+        >
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=800&q=80"
+              alt="Kabul Pattern carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Traditional</span>
+            <h3>Kabul Pattern</h3>
+            <p>Traditional · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="480">$480</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article class="card" data-name="Desert Bloom" data-category="modern">
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+              alt="Desert Bloom carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Modern</span>
+            <h3>Desert Bloom</h3>
+            <p>Modern · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="350">$350</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-name="Royal Medallion"
+          data-category="luxury"
+        >
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+              alt="Royal Medallion carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Luxury</span>
+            <h3>Royal Medallion</h3>
+            <p>Luxury · Silk · 2 × 3 m</p>
+            <span class="price" data-usd="1600">$1,600</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-name="Mountain Roots"
+          data-category="traditional"
+        >
+          <div class="image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+              alt="Mountain Roots carpet"
+            />
+          </div>
+          <div class="content">
+            <span class="category-label">Traditional</span>
+            <h3>Mountain Roots</h3>
+            <p>Traditional · Wool · 2 × 3 m</p>
+            <span class="price" data-usd="560">$560</span>
+            <a class="btn" href="product-details.html">View Details</a>
+          </div>
+        </article>
+      </div>
+
+      <p id="emptyMessage">No carpets found. Try another search or category.</p>
+
+      <!-- HERITAGE MESSAGE -->
+
+      <section class="heritage-note">
+        <h2>More Than a Carpet, A Piece of Heritage</h2>
+        <p>
+          Afghan carpets represent generations of creativity, patience, and
+          traditional craftsmanship. Each design reflects a rich cultural story,
+          carefully woven into every detail.
+        </p>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <div class="footer-ornament">❖ ✦ ❖ ✦ ❖</div>
+      <h2>AFGHAN HERITAGE</h2>
+      <p>Handmade with Tradition. Woven with Love.</p>
+      <p>© <span id="year"></span> Afghan Heritage. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      const search = document.getElementById("search");
+      const category = document.getElementById("category");
+      const cards = [...document.querySelectorAll(".card")];
+      const currency = document.getElementById("currency");
+      const headerCurrency = document.getElementById("headerCurrency");
+      const emptyMessage = document.getElementById("emptyMessage");
+
+      function filterProducts() {
+        const term = search.value.toLowerCase().trim();
+        const selected = category.value;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchesName = card.dataset.name.toLowerCase().includes(term);
+          const matchesCategory =
+            selected === "all" || card.dataset.category === selected;
+
+          const show = matchesName && matchesCategory;
+
+          card.style.display = show ? "" : "none";
+
+          if (show) visible++;
+        });
+
+        emptyMessage.style.display = visible ? "none" : "block";
+      }
+
+      function updateCurrency() {
+        const isAFN = currency.value === "AFN";
+
+        document.querySelectorAll(".price").forEach((price) => {
+          const usd = Number(price.dataset.usd);
+          const amount = isAFN ? Math.round(usd * 70) : usd;
+
+          price.textContent = isAFN
+            ? "؋" + amount.toLocaleString("en-US")
+            : "$" + amount.toLocaleString("en-US");
+        });
+      }
+
+      search.addEventListener("input", filterProducts);
+      category.addEventListener("change", filterProducts);
+
+      currency.addEventListener("change", () => {
+        updateCurrency();
+        headerCurrency.value = currency.value;
+      });
+
+      headerCurrency.addEventListener("change", () => {
+        currency.value = headerCurrency.value;
+        updateCurrency();
+      });
+
+      document
+        .getElementById("languageSelect")
+        .addEventListener("change", (event) => {
+          const language = event.target.value;
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+        });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>

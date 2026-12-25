@@ -3,9 +3,947 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Place an Order | Afghan Heritage</title>
+
+    <style>
+      :root {
+        --red: #972828;
+        --red-light: #e45742;
+        --orange: #eb7f31;
+        --amber: #fcad38;
+        --cream: #fff4e8;
+        --cream-dark: #f4e0cd;
+        --text: #392421;
+        --muted: #80665d;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, serif;
+        background: var(--cream);
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        width: 100%;
+        min-height: 105px;
+        padding: 20px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        background: linear-gradient(135deg, #751d24, #972828, #6e1b22);
+        border-bottom: 4px solid var(--amber);
+        box-shadow: 0 6px 20px rgba(57, 36, 33, 0.18);
+        position: relative;
+        z-index: 100;
+      }
+
+      .site-header::before {
+        content: "❖  ✦  ❖  ✦  ❖  ✦  ❖  ✦  ❖";
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--amber);
+        font-size: 10px;
+        letter-spacing: 8px;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--cream);
+        flex-shrink: 0;
+      }
+
+      .logo-symbol {
+        color: var(--amber);
+        font-size: 27px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.2;
+        letter-spacing: 2px;
+      }
+
+      .logo-text strong {
+        font-size: 23px;
+        color: var(--cream);
+      }
+
+      .logo-text small {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        color: var(--amber);
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        color: var(--cream);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 11px 16px;
+        border: 1px solid transparent;
+        border-radius: 30px;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+
+      .main-nav a:hover,
+      .main-nav a.active {
+        background: var(--amber);
+        color: #681b20;
+        border-color: var(--amber);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+      }
+
+      .header-controls select {
+        background: var(--cream);
+        color: #751d24;
+        border: 2px solid var(--amber);
+        border-radius: 30px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* HERO */
+
+      .hero {
+        padding: 65px 7% 75px;
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(252, 173, 56, 0.16),
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(151, 40, 40, 0.1),
+            transparent 25%
+          ),
+          var(--cream-dark);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "❖";
+        position: absolute;
+        color: var(--red);
+        opacity: 0.15;
+        font-size: 120px;
+      }
+
+      .hero::before {
+        left: 7%;
+        top: 0;
+      }
+
+      .hero::after {
+        right: 7%;
+        bottom: 0;
+      }
+
+      .hero-decoration {
+        color: var(--orange);
+        font-size: 20px;
+        letter-spacing: 8px;
+        margin-bottom: 15px;
+      }
+
+      .hero h1 {
+        font-size: clamp(34px, 5vw, 48px);
+        color: var(--red);
+        margin-bottom: 15px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 650px;
+        margin: auto;
+        font-size: 16px;
+      }
+
+      .hero-line {
+        width: 100px;
+        height: 4px;
+        background: var(--amber);
+        border-radius: 10px;
+        margin: 24px auto 0;
+      }
+
+      /* MAIN */
+
+      main {
+        max-width: 1050px;
+        margin: 55px auto;
+        padding: 0 25px;
+      }
+
+      .form-intro {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .form-intro h2 {
+        color: var(--red);
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+
+      .form-intro p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .ornament {
+        color: var(--orange);
+        letter-spacing: 7px;
+        margin-bottom: 12px;
+      }
+
+      /* FORM */
+
+      form {
+        background: #fffdf9;
+        padding: 38px;
+        border: 1px solid #ecd8c5;
+        border-radius: 32px;
+        box-shadow: 0 12px 35px rgba(151, 40, 40, 0.09);
+      }
+
+      .form-section {
+        margin-bottom: 34px;
+        padding: 25px;
+        background: #fffaf4;
+        border: 1px solid #efd9c7;
+        border-radius: 23px;
+      }
+
+      .form-section:last-of-type {
+        margin-bottom: 20px;
+      }
+
+      .form-section h2 {
+        color: var(--red);
+        font-size: 22px;
+        margin-bottom: 23px;
+        padding-bottom: 13px;
+        border-bottom: 2px solid #f0d7c7;
+        position: relative;
+      }
+
+      .form-section h2::after {
+        content: "✦";
+        position: absolute;
+        right: 0;
+        bottom: -12px;
+        color: var(--amber);
+        background: #fffaf4;
+        padding-left: 10px;
+        font-size: 19px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 18px;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        font-weight: bold;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      input:not([type="radio"]),
+      select,
+      textarea {
+        width: 100%;
+        padding: 14px 17px;
+        border: 1px solid #dfc1ae;
+        border-radius: 16px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        background: white;
+        color: var(--text);
+        outline: none;
+        transition: all 0.3s;
+      }
+
+      textarea {
+        min-height: 115px;
+        resize: vertical;
+        line-height: 1.6;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(151, 40, 40, 0.1);
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #ad978c;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      /* PACKAGING */
+
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 17px;
+        border: 1px solid #ead3c1;
+        border-radius: 17px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .radio-option:hover {
+        border-color: var(--orange);
+        background: #fff5e9;
+      }
+
+      .radio-option input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--red);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .radio-option label {
+        font-weight: normal;
+        cursor: pointer;
+        line-height: 1.5;
+      }
+
+      /* SUBMIT BUTTON */
+
+      .submit-btn {
+        width: 100%;
+        padding: 17px;
+        background: linear-gradient(135deg, #751d24, #972828);
+        color: white;
+        border: 2px solid var(--amber);
+        border-radius: 35px;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 12px;
+        transition: all 0.3s;
+      }
+
+      .submit-btn:hover {
+        background: var(--amber);
+        color: #681b20;
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(151, 40, 40, 0.16);
+      }
+
+      /* RESULT */
+
+      #result {
+        display: none;
+        margin-top: 23px;
+        padding: 22px;
+        background: #fff1df;
+        color: var(--red);
+        line-height: 1.8;
+        border: 1px solid var(--amber);
+        border-radius: 20px;
+        overflow-wrap: anywhere;
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #4c171c;
+        color: var(--cream);
+        text-align: center;
+        padding: 38px 20px;
+        margin-top: 70px;
+        border-top: 4px solid var(--amber);
+      }
+
+      footer h2 {
+        color: var(--amber);
+        font-size: 24px;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+      }
+
+      .footer-ornament {
+        color: var(--amber);
+        letter-spacing: 8px;
+        margin-bottom: 15px;
+      }
+
+      footer p {
+        color: #e9cfc0;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1000px) {
+        .site-header {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 25px 4%;
+        }
+
+        .main-nav {
+          order: 3;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .site-header {
+          gap: 15px;
+        }
+
+        .main-nav {
+          gap: 5px;
+        }
+
+        .main-nav a {
+          padding: 9px 11px;
+          font-size: 12px;
+        }
+
+        .header-controls select {
+          padding: 8px 10px;
+        }
+
+        main {
+          margin: 35px auto;
+          padding: 0 15px;
+        }
+
+        form {
+          padding: 18px;
+          border-radius: 24px;
+        }
+
+        .form-section {
+          padding: 19px;
+          border-radius: 19px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .full {
+          grid-column: auto;
+        }
+
+        .hero {
+          padding: 50px 6%;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-text strong {
+          font-size: 19px;
+        }
+
+        .main-nav a {
+          font-size: 11px;
+          padding: 8px 9px;
+        }
+
+        .form-section h2 {
+          font-size: 19px;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <h1>ii</h1>
+    <!-- HEADER -->
+
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <span class="logo-symbol">✦</span>
+        <span class="logo-text">
+          <strong>AFGHAN</strong>
+          <small>HERITAGE & CRAFT</small>
+        </span>
+        <span class="logo-symbol">✦</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html">Carpets</a>
+        <a href="product-details.html">Our Craft</a>
+        <a href="order.html" class="active">Custom Order</a>
+      </nav>
+
+      <div class="header-controls">
+        <select aria-label="Select language" id="languageSelect">
+          <option value="en">EN</option>
+          <option value="fa">فارسی</option>
+        </select>
+
+        <select aria-label="Select currency" id="headerCurrency">
+          <option value="USD">USD $</option>
+          <option value="AFN">AFN ؋</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="hero-decoration">❖ ✦ ❖ ✦ ❖</div>
+
+      <h1>Place Your Order</h1>
+
+      <p>
+        Your perfect carpet begins with your vision. Tell us what you are
+        looking for and complete the form below to prepare your order request.
+      </p>
+
+      <div class="hero-line"></div>
+    </section>
+
+    <!-- ORDER FORM -->
+
+    <main>
+      <div class="form-intro">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Custom Carpet Order Form</h2>
+        <p>
+          Please provide your details and carpet preferences. Fields marked with
+          * are required.
+        </p>
+      </div>
+
+      <form id="orderForm">
+        <!-- CUSTOMER INFORMATION -->
+
+        <section class="form-section">
+          <h2>Customer Information</h2>
+
+          <div class="grid">
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                required
+                placeholder="Your full name"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="name@example.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                required
+                placeholder="+93 ..."
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="field">
+              <label for="contact">Preferred Contact Method</label>
+              <select id="contact" name="contact">
+                <option>Email</option>
+                <option>Phone</option>
+                <option>WhatsApp</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARPET SELECTION -->
+
+        <section class="form-section">
+          <h2>Carpet Selection</h2>
+
+          <div class="grid">
+            <div class="field">
+              <label for="product">Carpet Name *</label>
+
+              <select id="product" name="product" required>
+                <option value="">Select a carpet</option>
+                <option>Herat Heritage</option>
+                <option>Royal Silk</option>
+                <option>Bukhara Classic</option>
+                <option>Modern Sand</option>
+                <option>Golden Garden</option>
+                <option>Kabul Pattern</option>
+                <option>Desert Bloom</option>
+                <option>Royal Medallion</option>
+                <option>Mountain Roots</option>
+                <option>Custom Carpet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="material">Material</label>
+
+              <select id="material" name="material">
+                <option>Wool</option>
+                <option>Silk</option>
+                <option>Other / Not sure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="length">Length (meters) *</label>
+
+              <input
+                id="length"
+                name="length"
+                type="number"
+                min="0.1"
+                step="0.1"
+                required
+                placeholder="e.g. 3"
+              />
+            </div>
+
+            <div class="field">
+              <label for="width">Width (meters) *</label>
+
+              <input
+                id="width"
+                name="width"
+                type="number"
+                min="0.1"
+                step="0.1"
+                required
+                placeholder="e.g. 2"
+              />
+            </div>
+
+            <div class="field full">
+              <label for="quantity">Quantity *</label>
+
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- PACKAGING -->
+
+        <section class="form-section">
+          <h2>Packaging Preferences</h2>
+
+          <div class="field">
+            <label>Choose your preferred packaging</label>
+
+            <div class="radio-group">
+              <div class="radio-option">
+                <input
+                  type="radio"
+                  id="standard"
+                  name="packaging"
+                  value="Standard packaging"
+                  checked
+                />
+                <label for="standard">Standard packaging</label>
+              </div>
+
+              <div class="radio-option">
+                <input
+                  type="radio"
+                  id="gift"
+                  name="packaging"
+                  value="Gift packaging"
+                />
+                <label for="gift">Gift packaging</label>
+              </div>
+
+              <div class="radio-option">
+                <input
+                  type="radio"
+                  id="premium"
+                  name="packaging"
+                  value="Premium protective packaging"
+                />
+                <label for="premium">Premium protective packaging</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELIVERY DESTINATION -->
+
+        <section class="form-section">
+          <h2>Delivery Destination</h2>
+
+          <div class="grid">
+            <div class="field">
+              <label for="country">Destination Country *</label>
+
+              <input
+                id="country"
+                name="country"
+                type="text"
+                required
+                placeholder="Country"
+                autocomplete="country-name"
+              />
+            </div>
+
+            <div class="field">
+              <label for="city">City *</label>
+
+              <input
+                id="city"
+                name="city"
+                type="text"
+                required
+                placeholder="City"
+                autocomplete="address-level2"
+              />
+            </div>
+
+            <div class="field full">
+              <label for="address">Full Delivery Address *</label>
+
+              <textarea
+                id="address"
+                name="address"
+                required
+                placeholder="Street, building, postal code and other delivery details"
+                autocomplete="street-address"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADDITIONAL INFORMATION -->
+
+        <section class="form-section">
+          <h2>Additional Information</h2>
+
+          <div class="field">
+            <label for="notes">Special Requests or Notes</label>
+
+            <textarea
+              id="notes"
+              name="notes"
+              placeholder="Tell us about any special requirements..."
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- SUBMIT -->
+
+        <button class="submit-btn" type="submit">
+          ✦ Submit Order Request ✦
+        </button>
+
+        <div id="result" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+      <div class="footer-ornament">❖ ✦ ❖ ✦ ❖</div>
+
+      <h2>AFGHAN HERITAGE</h2>
+
+      <p>Preserving tradition, one thread at a time.</p>
+
+      <p>© <span id="year"></span> Afghan Heritage. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      // Automatic copyright year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Order form submission
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const data = new FormData(this);
+
+          const order = {
+            fullName: data.get("fullName"),
+            email: data.get("email"),
+            phone: data.get("phone"),
+            contact: data.get("contact"),
+
+            product: data.get("product"),
+            material: data.get("material"),
+            length: data.get("length"),
+            width: data.get("width"),
+            quantity: data.get("quantity"),
+
+            packaging: data.get("packaging"),
+
+            country: data.get("country"),
+            city: data.get("city"),
+            address: data.get("address"),
+
+            notes: data.get("notes"),
+
+            submittedAt: new Date().toISOString(),
+          };
+
+          try {
+            const orders = JSON.parse(
+              localStorage.getItem("afghanHeritageOrders") || "[]",
+            );
+
+            orders.push(order);
+
+            localStorage.setItem(
+              "afghanHeritageOrders",
+              JSON.stringify(orders),
+            );
+
+            const result = document.getElementById("result");
+
+            result.style.display = "block";
+
+            result.textContent =
+              "Thank you, " +
+              order.fullName +
+              "! Your order request has been saved in this browser. " +
+              "This demonstration does not send your order to a business or server.";
+
+            this.reset();
+
+            result.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          } catch (error) {
+            const result = document.getElementById("result");
+
+            result.style.display = "block";
+
+            result.textContent =
+              "Unable to save your order in this browser. Please check your browser storage settings and try again.";
+          }
+        });
+
+      // Language direction selector
+      document
+        .getElementById("languageSelect")
+        .addEventListener("change", function () {
+          const language = this.value;
+
+          document.documentElement.lang = language;
+
+          document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+        });
+    </script>
   </body>
 </html>

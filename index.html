@@ -1,31 +1,844 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afghan Heritage | Handmade Afghan Carpets</title>
 
-    <title>Sweetora Bakery | Home</title>
+    <style>
+      :root {
+        --red: #972828;
+        --red-light: #e45742;
+        --orange: #eb7f31;
+        --amber: #fcad38;
+        --cream: #fff4e8;
+        --cream-dark: #f4e0cd;
+        --text: #392421;
+        --muted: #80665d;
+        --white: #ffffff;
+      }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--cream);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      /* HEADER */
+
+      .site-header {
+        width: 100%;
+        min-height: 105px;
+        padding: 20px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        background: linear-gradient(135deg, #751d24, #972828, #6e1b22);
+        border-bottom: 4px solid var(--amber);
+        box-shadow: 0 6px 20px rgba(57, 36, 33, 0.18);
+        position: relative;
+        z-index: 100;
+      }
+
+      .site-header::before {
+        content: "❖  ✦  ❖  ✦  ❖  ✦  ❖  ✦  ❖";
+        position: absolute;
+        top: 3px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--amber);
+        font-size: 10px;
+        letter-spacing: 8px;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--cream);
+        flex-shrink: 0;
+      }
+
+      .logo-symbol {
+        color: var(--amber);
+        font-size: 27px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.2;
+        letter-spacing: 2px;
+      }
+
+      .logo-text strong {
+        font-size: 23px;
+        color: var(--cream);
+      }
+
+      .logo-text small {
+        font-family: Arial, sans-serif;
+        font-size: 9px;
+        color: var(--amber);
+        letter-spacing: 3px;
+        margin-top: 5px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .main-nav a {
+        color: var(--cream);
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 11px 16px;
+        border: 1px solid transparent;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .main-nav a:hover,
+      .main-nav a.active {
+        background: var(--amber);
+        color: #681b20;
+        border-color: var(--amber);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+      }
+
+      .header-controls select {
+        background: var(--cream);
+        color: #751d24;
+        border: 2px solid var(--amber);
+        border-radius: 30px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 610px;
+        padding: 70px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background:
+          linear-gradient(rgba(39, 17, 14, 0.55), rgba(39, 17, 14, 0.65)),
+          url("https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=1800&q=85")
+            center/cover;
+      }
+
+      .hero-content {
+        max-width: 850px;
+        padding: 55px 45px;
+        border: 2px solid var(--amber);
+        border-radius: 160px 160px 35px 35px;
+        background: rgba(80, 24, 25, 0.62);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .hero-ornament {
+        color: var(--amber);
+        font-size: 25px;
+        letter-spacing: 12px;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        color: var(--cream);
+        font-size: clamp(38px, 6vw, 65px);
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        color: #ffe5c5;
+        font-size: 18px;
+        max-width: 650px;
+        margin: 0 auto 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 13px 30px;
+        border-radius: 35px;
+        background: var(--amber);
+        color: #681b20;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        transition: 0.3s;
+        border: 2px solid var(--amber);
+      }
+
+      .btn:hover {
+        background: transparent;
+        color: var(--amber);
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--cream);
+        border-color: var(--cream);
+        margin-left: 10px;
+      }
+
+      .btn-outline:hover {
+        background: var(--cream);
+        color: var(--red);
+      }
+
+      /* GENERAL SECTIONS */
+
+      section {
+        padding: 85px 8%;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 45px;
+      }
+
+      .section-heading .ornament {
+        color: var(--orange);
+        font-size: 24px;
+        letter-spacing: 10px;
+        margin-bottom: 8px;
+      }
+
+      .section-heading h2 {
+        color: var(--red);
+        font-size: clamp(28px, 4vw, 40px);
+        margin-bottom: 12px;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+        max-width: 650px;
+        margin: auto;
+      }
+
+      .ornamental-line {
+        width: 130px;
+        height: 3px;
+        margin: 20px auto 0;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--amber),
+          transparent
+        );
+      }
+
+      /* INTRODUCTION */
+
+      .intro {
+        text-align: center;
+        max-width: 900px;
+        margin: auto;
+      }
+
+      .intro p {
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      /* COLLECTIONS */
+
+      .collections-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .collection-card {
+        position: relative;
+        overflow: hidden;
+        height: 330px;
+        border-radius: 100px 100px 25px 25px;
+        border: 4px solid var(--cream-dark);
+        box-shadow: 0 8px 20px rgba(57, 36, 33, 0.12);
+      }
+
+      .collection-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .collection-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .collection-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: end;
+        justify-content: center;
+        padding: 25px;
+        background: linear-gradient(transparent 35%, rgba(57, 20, 20, 0.85));
+      }
+
+      .collection-overlay h3 {
+        color: var(--cream);
+        font-size: 24px;
+        text-align: center;
+      }
+
+      /* FEATURED PRODUCTS */
+
+      .featured {
+        background: #f7e8d9;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .product-card {
+        background: var(--cream);
+        border: 1px solid #e9d2bd;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 7px 18px rgba(57, 36, 33, 0.09);
+        transition: 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 14px 25px rgba(57, 36, 33, 0.16);
+      }
+
+      .product-card img {
+        width: calc(100% - 20px);
+        height: 250px;
+        object-fit: cover;
+        margin: 10px;
+        border-radius: 19px;
+      }
+
+      .product-info {
+        padding: 15px 22px 25px;
+        text-align: center;
+      }
+
+      .product-info h3 {
+        color: var(--red);
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+
+      .product-info p {
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .price {
+        color: var(--orange);
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      /* OUR STORY */
+
+      .story {
+        background: linear-gradient(135deg, #751d24, #972828, #6e1b22);
+        color: var(--cream);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 55px;
+      }
+
+      .story h2 {
+        font-size: 38px;
+        margin-bottom: 20px;
+        color: var(--amber);
+      }
+
+      .story p {
+        color: #fce5d0;
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .story img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border: 5px solid var(--amber);
+        border-radius: 180px 180px 25px 25px;
+      }
+
+      /* NEWSLETTER */
+
+      .newsletter {
+        text-align: center;
+        background: var(--cream-dark);
+      }
+
+      .newsletter form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        max-width: 520px;
+        margin: 25px auto 0;
+      }
+
+      .newsletter input {
+        flex: 1;
+        min-width: 0;
+        padding: 14px 20px;
+        border: 2px solid #d9bda7;
+        border-radius: 30px;
+        background: var(--cream);
+        outline: none;
+      }
+
+      .newsletter button {
+        border: 2px solid var(--red);
+        background: var(--red);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .newsletter button:hover {
+        background: var(--orange);
+        border-color: var(--orange);
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #4c171c;
+        color: var(--cream);
+        padding: 45px 8% 20px;
+        border-top: 4px solid var(--amber);
+        text-align: center;
+      }
+
+      .footer-logo {
+        color: var(--amber);
+        font-size: 25px;
+        margin-bottom: 12px;
+        letter-spacing: 3px;
+      }
+
+      footer p {
+        color: #e8c9b4;
+        margin-bottom: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+
+      .footer-links a {
+        color: var(--cream);
+        transition: 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--amber);
+      }
+
+      .copyright {
+        border-top: 1px solid rgba(252, 173, 56, 0.3);
+        padding-top: 18px;
+        margin-top: 25px;
+        font-size: 13px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 1000px) {
+        .site-header {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 25px 4%;
+        }
+
+        .main-nav {
+          order: 3;
+          width: 100%;
+        }
+
+        .collections-grid,
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .collections-grid,
+        .products-grid,
+        .story {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: 550px;
+          padding: 35px 5%;
+        }
+
+        .hero-content {
+          padding: 55px 20px 40px;
+          border-radius: 100px 100px 25px 25px;
+        }
+
+        .hero p {
+          font-size: 15px;
+        }
+
+        .btn-outline {
+          margin: 12px 0 0;
+        }
+
+        section {
+          padding: 60px 6%;
+        }
+
+        .main-nav {
+          gap: 5px;
+        }
+
+        .main-nav a {
+          padding: 9px 11px;
+          font-size: 12px;
+        }
+
+        .header-controls select {
+          padding: 8px 10px;
+        }
+
+        .story img {
+          height: 320px;
+        }
+
+        .newsletter form {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-text strong {
+          font-size: 19px;
+        }
+
+        .main-nav a {
+          font-size: 11px;
+          padding: 8px 9px;
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <body>
-      <div id="header"></div>
+    <!-- HEADER -->
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <span class="logo-symbol">✦</span>
+        <span class="logo-text">
+          <strong>AFGHAN</strong>
+          <small>HERITAGE & CRAFT</small>
+        </span>
+        <span class="logo-symbol">✦</span>
+      </a>
 
-      <main id="Home">
-        <h1>egsiohgo</h1>
-      </main>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html">Carpets</a>
+        <a href="product-details.html">Our Craft</a>
+        <a href="order.html">Custom Order</a>
+      </nav>
 
-      <div id="footer"></div>
+      <div class="header-controls">
+        <select aria-label="Select language" id="languageSelect">
+          <option value="en">EN</option>
+          <option value="fa">فارسی</option>
+        </select>
 
-      <script src="main.js"></script>
-    </body>
+        <select aria-label="Select currency" id="currencySelect">
+          <option value="USD">USD $</option>
+          <option value="AFN">AFN ؋</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-ornament">❖ ✦ ❖</div>
+
+        <h1>The Art of Afghan Carpets</h1>
+
+        <p>
+          Discover the beauty of handmade Afghan carpets, where every knot tells
+          a story and every pattern carries generations of tradition.
+        </p>
+
+        <a href="collections.html" class="btn">Explore Collections</a>
+        <a href="order.html" class="btn btn-outline">Custom Order</a>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section>
+      <div class="section-heading">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Welcome to Afghan Heritage</h2>
+        <div class="ornamental-line"></div>
+      </div>
+
+      <div class="intro">
+        <p>
+          Afghan carpets are more than decorative pieces. They represent
+          centuries of culture, creativity, and craftsmanship. Each carpet is
+          carefully woven by skilled artisans using traditional techniques
+          passed down through generations.
+        </p>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section>
+      <div class="section-heading">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Explore Our Collections</h2>
+        <p>
+          Discover traditional designs inspired by the rich cultural heritage of
+          Afghanistan.
+        </p>
+        <div class="ornamental-line"></div>
+      </div>
+
+      <div class="collections-grid">
+        <a href="products.html" class="collection-card">
+          <img
+            src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+            alt="Traditional carpet"
+          />
+          <div class="collection-overlay">
+            <h3>Traditional Carpets</h3>
+          </div>
+        </a>
+
+        <a href="products.html" class="collection-card">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+            alt="Luxury carpet interior"
+          />
+          <div class="collection-overlay">
+            <h3>Luxury Carpets</h3>
+          </div>
+        </a>
+
+        <a href="products.html" class="collection-card">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+            alt="Modern home interior"
+          />
+          <div class="collection-overlay">
+            <h3>Modern Designs</h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured">
+      <div class="section-heading">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Featured Carpets</h2>
+        <p>A selection of beautiful carpet designs for your home.</p>
+        <div class="ornamental-line"></div>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <img
+            src="https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+            alt="Red traditional carpet"
+          />
+          <div class="product-info">
+            <h3>Traditional Red Carpet</h3>
+            <p>Classic Afghan-inspired design</p>
+            <div class="price">$450</div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+            alt="Luxury carpet"
+          />
+          <div class="product-info">
+            <h3>Royal Heritage Carpet</h3>
+            <p>Elegant decorative design</p>
+            <div class="price">$620</div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+            alt="Modern carpet"
+          />
+          <div class="product-info">
+            <h3>Elegant Modern Carpet</h3>
+            <p>Warm and timeless style</p>
+            <div class="price">$380</div>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px">
+        <a href="products.html" class="btn">View All Carpets</a>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="story">
+      <div>
+        <div class="hero-ornament">❖ ✦ ❖</div>
+
+        <h2>A Tradition Woven Through Generations</h2>
+
+        <p>
+          Afghan carpet weaving is an art shaped by history, culture, and the
+          hands of talented artisans. Each region brings its own colors,
+          symbols, and weaving techniques.
+        </p>
+
+        <p>
+          At Afghan Heritage, we celebrate this remarkable tradition and share
+          the beauty of Afghan craftsmanship with the world.
+        </p>
+
+        <a href="product-details.html" class="btn">Discover Our Craft</a>
+      </div>
+
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+          alt="Traditional inspired interior design"
+        />
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div class="section-heading">
+        <div class="ornament">❖ ✦ ❖</div>
+        <h2>Stay Connected</h2>
+        <p>
+          Subscribe to hear about our latest collections and beautiful carpet
+          designs.
+        </p>
+        <div class="ornamental-line"></div>
+      </div>
+
+      <form id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">✦ AFGHAN HERITAGE ✦</div>
+
+      <p>Preserving tradition, one knot at a time.</p>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="products.html">Carpets</a>
+        <a href="product-details.html">Our Craft</a>
+        <a href="order.html">Custom Order</a>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> Afghan Heritage. All Rights Reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Current year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Newsletter demo
+      document
+        .getElementById("newsletterForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          alert("Thank you for subscribing to Afghan Heritage!");
+          this.reset();
+        });
+
+      // Language direction selector
+      const languageSelect = document.getElementById("languageSelect");
+
+      languageSelect.addEventListener("change", function () {
+        if (this.value === "fa") {
+          document.documentElement.lang = "fa";
+          document.documentElement.dir = "rtl";
+          alert("Persian direction selected. Translation needs to be added.");
+        } else {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
+        }
+      });
+    </script>
   </body>
 </html>
